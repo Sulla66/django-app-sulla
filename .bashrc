@@ -1,0 +1,1 @@
+alias fp='black . && isort .'
