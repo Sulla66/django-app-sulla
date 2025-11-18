@@ -2,15 +2,25 @@
 {% block title %}
 Shop Index
 {% endblock %}
+
+{% block head %}
+<style>
+.product-name {
+    text-transform: capitalize;
+}
+</style>
+{% endblock %}
+
 {% block body %}
 <h1>Hello Shop Index!</h1>
 
 <div>
     <ul>
         {% for name, price in products %}
-        <li>{{ name }}({{ name|length }}) for ${{ price }}</li>
+        <li><span class="product-name">{{ name }}</span> ({{ name|length }}) for ${{ price }}</li>
         {% if name|length == 7 %}
         <span>Lucky product!</span>
+        {{ text|title }}
         {% endif %}
         {% empty %}
         No products here
