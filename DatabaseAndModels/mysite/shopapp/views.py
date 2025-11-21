@@ -1,7 +1,9 @@
 from timeit import default_timer
+from django.contrib.auth.models import Group
 from django.http import HttpResponse, HttpRequest
 from django.shortcuts import render
-from django.contrib.auth.models import Group
+
+from .models import Product
 
 
 def shop_index(request: HttpRequest):
@@ -24,6 +26,6 @@ def groups_list(request: HttpRequest):
 
 def products_list(request: HttpRequest):
       context = {
-
+          "products": Product.objects.all(),
       }
       return render(request, 'shopapp/products-list.html', context=context)
