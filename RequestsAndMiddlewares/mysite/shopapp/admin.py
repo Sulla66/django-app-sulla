@@ -1,18 +1,34 @@
 from django.contrib import admin
+from django.db.models import QuerySet
+from django.http import HttpRequest
 
 from .models import Product, Order
+from .admin_mixins import ExportAsCSVMixin
 
 class OrderInline(admin.TabularInline):
     model = Product.orders.through
 
 
+@admin.action(description="Archive products")
+def mark_archived (modeladmin: admin.ModelAdmin, request: HttpRequest, queryset: QuerySet):
+    queryset.update(archived=True)
+
+@admin.action(description="unarchive products")
+def unmark_archived(modeladmin: admin.ModelAdmin, request: HttpRequest, queryset: QuerySet):
+    queryset.update(archived=False)
+
 @admin.register(Product)
-class ProductAdmin(admin.ModelAdmin):
+class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
+    actions = [
+        mark_archived,
+        unmark_archived,
+        "export_csv",
+    ]
     inlines = [
         OrderInline,
     ]
     #    list_display = "pk", "name", "description", "price", "discount"
-    list_display = "pk", "name", "description_short", "price", "discount"
+    list_display = "pk", "name", "description_short", "price", "discount", "archived"
     list_display_links = "pk", "name"
     ordering = "name", "pk"
     search_fields = "name", "description"
