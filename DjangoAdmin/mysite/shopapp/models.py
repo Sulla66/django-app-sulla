@@ -1,5 +1,6 @@
-from django.db import models
 from django.contrib.auth.models import User
+from django.db import models
+
 
 
 class Product(models.Model):
@@ -16,12 +17,12 @@ class Product(models.Model):
     archived = models.BooleanField(default=False)
 
     # @property
-    # def description_short(self) -> str:
-    #     if len(self.description) < 48:
+    # def description_short(self):
+    #     if len(self.description) < 50:
     #         return self.description
     #     return self.description[:48] + "..."
 
-    def __str__(self) -> str:
+    def __str__(self):
         return f"Product(pk={self.pk}, name={self.name!r})"
 
 

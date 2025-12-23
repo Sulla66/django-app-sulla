@@ -1,4 +1,5 @@
 from django.core.management import BaseCommand
+
 from shopapp.models import Order, Product
 
 
@@ -21,4 +22,3 @@ class Command(BaseCommand):
                 f"Successfully added products {order.products.all()} to order {order}"
             )
         )
-
