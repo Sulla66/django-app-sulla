@@ -4,7 +4,7 @@ from django.contrib.auth.models import Group
 from django.http import HttpResponse, HttpRequest
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views import View
-from django.views.generic import TemplateView
+from django.views.generic import TemplateView, ListView, DetailView
 
 from .forms import GroupForm
 from .models import Product, Order
@@ -41,27 +41,32 @@ class GroupslistView(View):
         return redirect(request.path)
 
 
-class ProductDetailsView(View):
-    def get(self, request: HttpRequest, pk: int) -> HttpResponse:
-        product = get_object_or_404(Product, pk=pk)
-        context = {
-            "product": product,
-        }
-        return render(request, "shopapp/products-details.html", context=context)
+class ProductDetailsView(DetailView):
+    template_name = "shopapp/products-details.html"
+    model = Product
+    context_object_name = "product"
 
 
-class ProductsListView(TemplateView):
+class ProductsListView(ListView):
     template_name = "shopapp/products-list.html"
+    model = Product
+    context_object_name = "products"
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["products"] = Product.objects.all()
-        return context
+class OrdersListView(ListView):
+    template_name = "shopapp/orders-list.html"
+    model = Order
+    context_object_name = "orders"
 
+    def get_queryset(self):
+        return (
+            Order.objects
+            .select_related("user")
+            .prefetch_related("products")
+        )
 
-def orders_list(request: HttpRequest):
-    context = {
-        "orders": Order.objects.select_related("user").prefetch_related(
-            "products").all(),
-    }
-    return render(request, 'shopapp/orders-list.html', context=context)
+class OrderDetailView(DetailView):
+    queryset = (
+        Order.objects
+        .select_related("user")
+        .prefetch_related("products")
+)

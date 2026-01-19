@@ -5,8 +5,8 @@ from .views import (
     GroupslistView,
     ProductDetailsView,
     ProductsListView,
-#    products_list,
-    orders_list,
+    OrdersListView,
+    OrderDetailView,
 )
 
 app_name = "shopapp"
@@ -16,5 +16,6 @@ urlpatterns = [
     path("groups/", GroupslistView.as_view() , name="groups_list"),
     path("products/", ProductsListView.as_view(), name="products_list"),
     path("products/<int:pk>", ProductDetailsView.as_view(), name ="product_details"),
-    path("orders/", orders_list, name="orders_list"),
+    path("orders/", OrdersListView.as_view(), name="orders_list"),
+    path("orders/<int:pk>/", OrderDetailView.as_view(), name="order_details"),
 ]
