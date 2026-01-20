@@ -1,13 +1,13 @@
 from timeit import default_timer
 
 from django.contrib.auth.models import Group
-from django.http import HttpResponse, HttpRequest
+from django.http import HttpResponse, HttpRequest, HttpResponseRedirect
 from django.shortcuts import render, redirect, get_object_or_404, reverse
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import TemplateView, ListView, DetailView, CreateView, UpdateView, DeleteView
 
-from .forms import GroupForm
+from .forms import GroupForm, ProductForm, OrderForm
 from .models import Product, Order
 
 
@@ -53,14 +53,19 @@ class ProductsListView(ListView):
     model = Product
     context_object_name = "products"
 
+    def get_queryset(self):
+        return Product.objects.filter(archived=False)
+
+
 class ProductCreateView(CreateView):
     model = Product
-    fields = "name", "price", "description", "discount"
+    form_class = ProductForm
     success_url = reverse_lazy("shopapp:products_list")
+
 
 class ProductUpdateView (UpdateView):
     model = Product
-    fields = "name", "price", "description", "discount"
+    form_class = ProductForm
     template_name_suffix = "_update_form"
 
     def get_success_url(self):
@@ -93,9 +98,35 @@ class OrdersListView(ListView):
             .prefetch_related("products")
         )
 
+
 class OrderDetailView(DetailView):
+    template_name = "shopapp/order_detail.html"
     queryset = (
         Order.objects
         .select_related("user")
         .prefetch_related("products")
-)
+    )
+
+
+class OrderCreateView (CreateView):
+    model = Order
+    form_class = OrderForm
+    success_url = reverse_lazy("shopapp:orders_list")
+
+
+class OrderUpdateView (UpdateView):
+    model = Order
+    form_class = OrderForm
+    template_name_suffix = "_update_form"
+
+    def get_success_url(self):
+        return reverse(
+            "shopapp:order_details",
+            kwargs={"pk": self.object.pk},
+        )
+
+
+class OrderDeleteView (DeleteView):
+    model = Order
+    success_url = reverse_lazy("shopapp:orders_list")
+    template_name = "shopapp/order_confirm_delete.html"
