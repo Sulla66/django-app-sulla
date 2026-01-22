@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дмитрий Алексеев - Frontend-разработчик</title>
+    <!-- Подключение шрифта Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <!-- Подключение CSS файла -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Всплывающее окно для обратной связи -->
+    <div class="popup-container" id="popupContainer">
+        <div class="popup">
+            <button class="close-popup" id="closePopup">&times;</button>
+            <h3>Обратная связь</h3>
+            <form id="contactForm">
+                <input type="text" placeholder="Введите ваше имя" required>
+                <input type="email" placeholder="Введите ваш Email" required>
+                <button type="submit" class="dark-button">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Всплывающее окно с таблицей цен -->
+    <div class="popup-container" id="pricePopup">
+        <div class="popup popup-table">
+            <button class="close-popup" id="closePricePopup">&times;</button>
+            <h3>Стоимость услуг</h3>
+            <div id="tableContent">
+                <!-- Таблица будет загружена сюда -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Хедер -->
+    <header>
+        <div class="fixed-container">
+            <div class="header-links">
+                <a href="#services">Услуги</a>
+                <a href="#portfolio">Портфолио</a>
+                <a href="#price">Стоимость</a>
+            </div>
+            <div class="header-contacts">
+                <span>+7 (499) 995-77-55</span>
+                <button class="light-button open-popup">Заказать звонок</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Первый блок -->
+    <section class="first-block">
+        <div class="fixed-container">
+            <div class="text-content">
+                <h1>Дмитрий Алексеев</h1>
+                <p>Frontend-разработчик и веб-верстальщик</p>
+                <button class="dark-button open-popup">Узнать больше</button>
+            </div>
+            <img src="img/man.png" alt="Дмитрий Алексеев" class="man-image">
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+        <div class="fixed-container">
+            <h2>Что я делаю</h2>
+            <div class="services">
+                <div class="service-item">
+                    <img src="img/1.png" alt="Вёрстка">
+                    <p>Вёрстка лэндинг-страниц<br>и сайтов любой сложности</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/2.png" alt="Адаптивная верстка">
+                    <p>Адаптивная вёрстка под<br>все браузеры и устройства</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/3.png" alt="Frontend-разработка">
+                    <p>Frontend-разработка<br>и программирование</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/4.png" alt="Доработка верстки">
+                    <p>Исправление и доработка<br>существующей вёрстки</p>
+                </div>
+            </div>
+            <div class="center-button">
+                <button class="light-button open-price-popup">Узнать стоимость</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Примеры работ -->
+    <section id="portfolio">
+        <div class="fixed-container">
+            <h2>Примеры работ</h2>
+            <div class="portfolio">
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="img/e1.png" alt="Сайт психолога Веры Антоновой">
+                    </div>
+                    <div class="portfolio-caption">
+                        Сайт психолога Веры Антоновой
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="img/e2.png" alt="Сайт магазина детской одежды">
+                    </div>
+                    <div class="portfolio-caption">
+                        Сайт магазина детской одежды
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="img/e3.png" alt="Сайт магазина «Рыболов»">
+                    </div>
+                    <div class="portfolio-caption">
+                        Сайт магазина «Рыболов»
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-button">
+                <button class="light-button open-popup">Заказать проект</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цены -->
+    <section class="price-info" id="price">
+        <div class="fixed-container">
+            <h2>Адаптивная вёрстка под все устройства и<br>браузеры от 1000 Р всего за 4 часа.*</h2>
+            <p>* Срок и стоимость могут отличаться от заявленных и рассчитываются индивидуально, в<br>зависимости от
+                сложности задач.</p>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="footer-content">
+            <!-- Блок 1: Меню -->
+            <div class="footer-column">
+                <div class="footer-links">
+                    <a href="#services">Услуги</a>
+                    <a href="#portfolio">Портфолио</a>
+                    <a href="#price">Стоимость</a>
+                </div>
+            </div>
+
+            <!-- Блок 2: Контакты -->
+            <div class="footer-column">
+                <div class="contacts">
+                    <p>dmitry@alekseev.com</p>
+                    <p>+7 (499) 995-77-55</p>
+                </div>
+            </div>
+
+            <!-- Блок 3: Кнопка и соцсети -->
+            <div class="footer-column">
+                <div class="contact-social">
+                    <div class="footer-button">
+                        <button class="light-button open-popup">Заказать звонок</button>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <img src="img/fb.png" alt="Facebook" width="24" height="24">
+                        </a>
+                        <a href="#" class="social-icon">
+                            <img src="img/vk.png" alt="VK" width="24" height="24">
+                        </a>
+                        <a href="#" class="social-icon">
+                            <img src="img/youtube.png" alt="YouTube" width="24" height="24">
+                        </a>
+                        <a href="#" class="social-icon">
+                            <img src="img/telegram.png" alt="Telegram" width="24" height="24">
+                        </a>
+                        <a href="#" class="social-icon">
+                            <img src="img/inst.png" alt="Instagram" width="24" height="24">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Первый попап (обратная связь)
+            var container = document.querySelector('.popup-container');
+            var popupButtons = document.querySelectorAll('.open-popup');
+            var closeButton = document.querySelector('.close-popup');
+            var contactForm = document.getElementById('contactForm');
+
+            // Второй попап (таблица цен)
+            var pricePopup = document.getElementById('pricePopup');
+            var priceButtons = document.querySelectorAll('.open-price-popup');
+            var closePricePopup = document.getElementById('closePricePopup');
+
+            // Открытие первого попапа (обратная связь)
+            for (let i = 0; i < popupButtons.length; i++) {
+                popupButtons[i].addEventListener('click', function () {
+                    container.style.display = 'flex';
+                });
+            }
+
+            // Закрытие первого попапа по крестику
+            closeButton.addEventListener('click', function () {
+                container.style.display = 'none';
+            });
+
+            // Закрытие первого попапа по клику на внешнюю область
+            container.addEventListener('click', function (event) {
+                if (event.target == container) {
+                    container.style.display = 'none';
+                }
+            });
+
+            // Закрытие первого попапа при отправке формы
+            contactForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                alert('Форма отправлена! Мы свяжемся с вами в ближайшее время.');
+                container.style.display = 'none';
+                contactForm.reset();
+            });
+
+            // Открытие второго попапа (таблица цен)
+            for (let i = 0; i < priceButtons.length; i++) {
+                priceButtons[i].addEventListener('click', function () {
+                    pricePopup.style.display = 'flex';
+                });
+            }
+
+            // Закрытие второго попапа по крестику
+            closePricePopup.addEventListener('click', function () {
+                pricePopup.style.display = 'none';
+            });
+
+            // Закрытие второго попапа по клику на внешнюю область
+            pricePopup.addEventListener('click', function (event) {
+                if (event.target == pricePopup) {
+                    pricePopup.style.display = 'none';
+                }
+            });
+
+     // Просто вставьте таблицу из table.html:
+            const tableHTML = `
+<table class="price-list">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Наименование работ</th>
+            <th>Цена</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Проектирование макета страницы</td>
+            <td>4000</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Дизайн (оформление)</td>
+            <td>10000</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Верстка страницы</td>
+            <td>12000</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Программирование backend-a</td>
+            <td rowspan="2">7000</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Размещение на хостинге</td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="2">Общая стоимость</td>
+            <td>33000</td>
+        </tr>
+    </tfoot>
+</table>`;
+
+            document.getElementById('tableContent').innerHTML = tableHTML;
+        });
+    </script>
+
+</body>
+
+</html>

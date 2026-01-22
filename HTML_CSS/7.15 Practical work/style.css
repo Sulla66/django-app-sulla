@@ -1,0 +1,466 @@
+/* style.css */
+/* Применение шрифта Roboto ко всем элементам */
+* {
+    font-family: 'Roboto', sans-serif;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+/* Стили для ссылок */
+a {
+    color: black;
+    text-decoration: none;
+    transition: text-decoration 0.3s;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Хедер */
+header {
+    height: 100px;
+    padding: 0 40px;
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header .fixed-container {
+    max-width: 1200px;
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-links {
+    display: flex;
+    gap: 40px;
+}
+
+.header-links a {
+    margin-right: 30px;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.header-links a:last-child {
+    margin-right: 0;
+}
+
+.header-contacts {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.header-contacts span {
+    font-weight: 500;
+    font-size: 16px;
+}
+
+/* Основные секции */
+section {
+    padding: 80px 40px;
+}
+
+.fixed-container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Первый блок */
+.first-block {
+    height: 600px;
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.first-block .fixed-container {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.first-block .text-content {
+    flex: 1;
+    max-width: 50%;
+}
+
+.man-image {
+    width: 45%;
+    height: auto;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+/* Увеличенные шрифты для заголовков как в макете */
+h1 {
+    font-size: 56px;
+    margin-bottom: 30px;
+    margin-top: 0;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 42px;
+    margin-top: 0;
+    margin-bottom: 50px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.first-block p {
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: #666;
+}
+
+/* Блок услуг */
+.services {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+}
+
+.service-item {
+    width: 250px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.services img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 25px;
+}
+
+.service-item p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* Блок примеров работ */
+.portfolio {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.portfolio-item {
+    width: 280px;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+}
+
+.portfolio-image {
+    height: 250px;
+    overflow: hidden;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.portfolio-item:hover .portfolio-image img {
+    transform: scale(1.05);
+}
+
+.portfolio-caption {
+    padding: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+    line-height: 1.4;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-button {
+    text-align: left;
+    margin-top: 40px;
+}
+
+/* Синий блок с ценой */
+.price-info {
+    background-color: #3d52fe;
+    color: white;
+    padding: 80px 40px;
+}
+
+.price-info .fixed-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.price-info h2 {
+    width: 70%;
+    margin-bottom: 20px;
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.price-info p {
+    width: 60%;
+    font-size: 16px;
+    opacity: 0.9;
+    margin-top: 0;
+    line-height: 1.5;
+}
+
+/* Кнопки */
+.light-button {
+    border: 2px solid black;
+    background-color: transparent;
+    color: black;
+    font-weight: 500;
+    padding: 15px 40px;
+    font-size: 16px;
+}
+
+.dark-button {
+    background-color: #3d52fe;
+    border: 2px solid #3d52fe;
+    color: white;
+    font-weight: 500;
+    padding: 15px 40px;
+    font-size: 16px;
+}
+
+button {
+    padding: 15px 40px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.center-button {
+    text-align: left;
+    margin-top: 20px;
+}
+
+/* Футер */
+footer {
+    padding: 80px 40px;
+    background-color: #f8f8f8;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Блок 1: Меню */
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-links a {
+    font-weight: 500;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+/* Блок 2: Контакты */
+.contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contacts p {
+    margin: 8px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Блок 3: Кнопка и соцсети */
+.contact-social {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.footer-button {
+    width: 100%;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+    background-color: #f0f0f0;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+    background-color: #e0e0e0;
+    text-decoration: none !important;
+}
+
+.social-icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Кнопка в футере */
+footer .light-button {
+    width: 100%;
+    max-width: 200px;
+    padding: 12px 25px;
+    font-size: 16px;
+}
+
+/* Всплывающее окно */
+.popup-container {
+    background-color: #000000b3;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup {
+    background-color: white;
+    width: 400px;
+    padding: 40px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.popup h3 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 24px;
+}
+
+.popup input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.popup button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.close-popup {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+/* Стили для попапа с таблицей */
+.popup-table {
+    width: 700px;
+    max-width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+#tableContent table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#tableContent th,
+#tableContent td {
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+#tableContent th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    color: #333;
+}
+
+#tableContent tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#tableContent tr:hover {
+    background-color: #f0f0f0;
+}
