@@ -1,17 +1,45 @@
+from timeit import default_timer
+
+from django.contrib.auth.models import Group
 from django.http import HttpResponse, HttpRequest, HttpResponseRedirect
-from django.shortcuts import render, reverse
+from django.shortcuts import render, redirect, get_object_or_404, reverse
 from django.urls import reverse_lazy
 from django.views import View
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.views.generic import TemplateView, ListView, DetailView, CreateView, UpdateView, DeleteView
 
+from .forms import GroupForm, ProductForm, OrderForm
 from .models import Product, Order
 
 
 class ShopIndexView(View):
     def get(self, request: HttpRequest) -> HttpResponse:
+        products = [
+            ('Laptop', 1999),
+            ('Desktop', 2999),
+            ('Smartphone', 999),
+        ]
         context = {
+            "time_running": default_timer(),
+            "products": products,
         }
         return render(request, 'shopapp/shop-index.html', context=context)
+
+
+class GroupslistView(View):
+    def get(self, request: HttpRequest) -> HttpResponse:
+        context = {
+            "form": GroupForm(),
+            "groups": Group.objects.prefetch_related('permissions').all(),
+        }
+        return render(request, 'shopapp/groups-list.html', context=context)
+
+    def post(self, request: HttpRequest) -> HttpResponse:
+        form = GroupForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+        return redirect(request.path)
 
 
 class ProductDetailsView(DetailView):
@@ -22,19 +50,22 @@ class ProductDetailsView(DetailView):
 
 class ProductsListView(ListView):
     template_name = "shopapp/products-list.html"
+    model = Product
     context_object_name = "products"
-    queryset = Product.objects.filter(archived=False)
+
+    def get_queryset(self):
+        return Product.objects.filter(archived=False)
 
 
 class ProductCreateView(CreateView):
     model = Product
-    fields = "name", "price", "description", "discount"
+    form_class = ProductForm
     success_url = reverse_lazy("shopapp:products_list")
 
 
-class ProductUpdateView(UpdateView):
+class ProductUpdateView (UpdateView):
     model = Product
-    fields = "name", "price", "description", "discount"
+    form_class = ProductForm
     template_name_suffix = "_update_form"
 
     def get_success_url(self):
@@ -44,7 +75,7 @@ class ProductUpdateView(UpdateView):
         )
 
 
-class ProductDeleteView(DeleteView):
+class ProductDeleteView (DeleteView):
     model = Product
     success_url = reverse_lazy("shopapp:products_list")
 
@@ -56,16 +87,46 @@ class ProductDeleteView(DeleteView):
 
 
 class OrdersListView(ListView):
-    queryset = (
-        Order.objects
-        .select_related("user")
-        .prefetch_related("products")
-    )
+    template_name = "shopapp/orders-list.html"
+    model = Order
+    context_object_name = "orders"
+
+    def get_queryset(self):
+        return (
+            Order.objects
+            .select_related("user")
+            .prefetch_related("products")
+        )
 
 
 class OrderDetailView(DetailView):
+    template_name = "shopapp/order_detail.html"
     queryset = (
         Order.objects
         .select_related("user")
         .prefetch_related("products")
     )
+
+
+class OrderCreateView (CreateView):
+    model = Order
+    form_class = OrderForm
+    success_url = reverse_lazy("shopapp:orders_list")
+
+
+class OrderUpdateView (UpdateView):
+    model = Order
+    form_class = OrderForm
+    template_name_suffix = "_update_form"
+
+    def get_success_url(self):
+        return reverse(
+            "shopapp:order_details",
+            kwargs={"pk": self.object.pk},
+        )
+
+
+class OrderDeleteView (DeleteView):
+    model = Order
+    success_url = reverse_lazy("shopapp:orders_list")
+    template_name = "shopapp/order_confirm_delete.html"
