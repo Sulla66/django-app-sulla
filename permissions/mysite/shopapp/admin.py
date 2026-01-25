@@ -31,13 +31,14 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
         OrderInline,
     ]
     # list_display = "pk", "name", "description", "price", "discount"
-    list_display = "pk", "name", "description_short", "price", "discount", "archived"
+    list_display = "pk", "name", "description_short", "price", "discount", "archived", "created_by_username"
     list_display_links = "pk", "name"
     ordering = "-name", "pk"
     search_fields = "name", "description"
+    list_select_related = ["created_by"]
     fieldsets = [
         (None, {
-           "fields": ("name", "description"),
+           "fields": ("name", "description",  "created_by"),
         }),
         ("Price options", {
             "fields": ("price", "discount"),
@@ -54,6 +55,10 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
         if len(obj.description) < 48:
             return obj.description
         return obj.description[:48] + "..."
+
+    def created_by_username(self, obj: Product) -> str:
+        return obj.created_by.username if obj.created_by else "-"
+    created_by_username.short_description = "Created By"
 
 
 # admin.site.register(Product, ProductAdmin)

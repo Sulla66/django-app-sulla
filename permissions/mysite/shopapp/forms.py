@@ -12,10 +12,13 @@ class GroupForm(forms.ModelForm):
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = "name", "price", "description", "discount"
+        fields = ["name", "price", "description", "discount"]
+        widgets = {
+            'description': forms.Textarea(attrs={'rows': 4, 'cols': 40}),
+        }
 
 
 class OrderForm(forms.ModelForm):
     class Meta:
         model = Order
-        fields = "delivery_address", "promocode", "user", "products"
+        fields = ["delivery_address", "promocode", "user", "products"]

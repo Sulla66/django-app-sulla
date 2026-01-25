@@ -58,16 +58,34 @@ class ProductsListView(ListView):
         return Product.objects.filter(archived=False)
 
 
-class ProductCreateView(CreateView):
+class ProductCreateView(PermissionRequiredMixin, CreateView):
+    permission_required = "shopapp.can_create_product"
     model = Product
     form_class = ProductForm
     success_url = reverse_lazy("shopapp:products_list")
 
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user
+        return super().form_valid(form)
 
-class ProductUpdateView (UpdateView):
+
+class ProductUpdateView (UserPassesTestMixin, UpdateView):
     model = Product
     form_class = ProductForm
     template_name_suffix = "_update_form"
+
+    def test_func(self):
+        product = self.get_object()
+        user = self.request.user
+
+        if user.is_superuser:
+            return True
+
+        return (
+            user.has_perm("shopapp.can_update_product") and
+            product.created_by == user
+        )
+
 
     def get_success_url(self):
         return reverse(
@@ -76,7 +94,7 @@ class ProductUpdateView (UpdateView):
         )
 
 
-class ProductDeleteView (DeleteView):
+class ProductDeleteView (PermissionRequiredMixin, DeleteView):
     model = Product
     success_url = reverse_lazy("shopapp:products_list")
 

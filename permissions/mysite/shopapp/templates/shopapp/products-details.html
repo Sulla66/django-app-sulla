@@ -9,12 +9,19 @@ Product #{{ product.pk }}
     <div>Price: {{ product.price }}</div>
     <div>Discount: {{ product.discount }}</div>
     <div>Archived: {{ product.archived }}</div>
+    {% if product.created_by %}
+      <div>Created by: {{ product.created_by.username }}</div>
+    {% endif %}
 </div>
 <div>
+    {% if user.is_superuser or perms.shopapp.can_update_product and product.created_by == user %}
     <a href="{% url 'shopapp:product_update' pk=product.pk %}">Update product</a>
+    {% endif %}
 </div>
 <div>
+    {% if perms.shopapp.can_delete_product %}
     <a href="{% url 'shopapp:product_delete' pk=product.pk %}">Delete product</a>
+    {% endif %}
 </div>
 <div>
     <a href="{% url 'shopapp:products_list' %}">Back to products list</a>

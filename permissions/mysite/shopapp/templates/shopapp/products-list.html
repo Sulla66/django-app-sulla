@@ -14,6 +14,9 @@
         >Name: {{ product.name }}</a></p>
         <p>Price: {{ product.price }}</p>
         <p>Discount: {% firstof product.discount 'no discount' %}</p>
+        {% if product.created_by %}
+          <p>Created by: {{ product.created_by.username }}</p>
+        {% endif %}
       </div>
     {% endfor %}
 
@@ -23,8 +26,10 @@
     <h3>No products yet</h3>
   {% endif %}
 
+  {% if perms.shopapp.can_create_product %}
   <div>
     <a href="{% url 'shopapp:product_create' %}"
     >Create a new product</a>
   </div>
+  {% endif %}
 {% endblock %}

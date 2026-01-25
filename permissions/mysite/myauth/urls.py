@@ -1,13 +1,11 @@
-from django.contrib.auth.views import LoginView
-from django.urls import path
+from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView, PasswordChangeDoneView
+from django.urls import path, reverse_lazy
 
 from .views import (
     get_cookie_view,
     set_cookie_view,
     set_session_view,
     get_session_view,
-    logout_view,
-    MyLogoutView,
     AboutMeView,
     RegisterView,
 )
@@ -24,9 +22,27 @@ urlpatterns = [
         ),
         name="login",
     ),
-
-#    path("logout/", logout_view, name="logout"),
-    path("logout/", MyLogoutView.as_view(), name="logout"),
+    path(
+        "logout/",
+        LogoutView.as_view(
+            next_page=reverse_lazy("myauth:login"),
+        ),
+        name="logout",
+    ),
+    path(
+        "password_change/",
+        PasswordChangeView.as_view(
+            template_name="myauth/password_change_form.html",
+        ),
+        name="password_change",
+    ),
+    path(
+        "password_change/done/",
+        PasswordChangeDoneView.as_view(
+            template_name="myauth/password_change_done.html",
+        ),
+        name="password_change_done",
+    ),
     path("about-me/", AboutMeView.as_view(), name="about-me"),
     path("register/", RegisterView.as_view(), name="register"),
 

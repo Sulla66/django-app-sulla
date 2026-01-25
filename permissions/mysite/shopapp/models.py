@@ -5,6 +5,11 @@ from django.db import models
 class Product(models.Model):
     class Meta:
         ordering = ["name", "price"]
+        permissions = [
+            ("can_create_product", "Can create product"),
+            ("can_update_product", "Can update product"),
+            ("can_delete_product", "Can delete product"),
+        ]
 
     name = models.CharField(max_length=100)
     description = models.TextField(null=False, blank=True)
@@ -12,6 +17,13 @@ class Product(models.Model):
     discount = models.SmallIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     archived = models.BooleanField(default=False)
+    created_by = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="products",
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return f"Product(pk={self.pk}, name={self.name!r})"
