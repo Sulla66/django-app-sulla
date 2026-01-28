@@ -1,5 +1,8 @@
 from string import ascii_letters
 from random import choices
+
+from django.conf import settings
+from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
@@ -56,3 +59,41 @@ class ProductDetailsViewTestCase(TestCase):
             reverse("shopapp:product_details", kwargs={"pk": self.product.pk})
         )
         self.assertContains(response, self.product.name)
+
+class ProductsListViewTestVase(TestCase):
+    fixtures = [
+        'products-fixture.json',
+    ]
+
+    def test_products(self):
+        response = self.client.get(reverse("shopapp: products_list"))
+        self.assertQuerysetEqual(
+            qs = Product.objects.filter(archived=False).all(),
+            values = (p.pk for p in response.context["products"]),
+            transform = lambda p: p.pk,
+        )
+        self.assertTemplateUsed(response, 'shopapp/products-list.html')
+
+
+class OrdersListViewTestCase (TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.user = User.objects.create_user(username="bob_test", password="qwerty")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.user.delete()
+
+    def setUp(self) -> None:
+        self.client.force_login(self.user)
+
+    def test_orders_view(self):
+        response = self.client.get(reverse("shopapp:orders_list"))
+        self.assertContains(response, "Orders")
+
+    def test_orders_view_not_authenticated(self):
+        self.client.logout()
+        response = self.client.get(reverse("shopapp:orders_list"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(str(settings.LOGIN_URL), response.url)
