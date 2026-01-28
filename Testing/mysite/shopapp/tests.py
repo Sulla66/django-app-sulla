@@ -2,12 +2,14 @@ from string import ascii_letters
 from random import choices
 
 from django.conf import settings
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Permission
+from django.contrib.contenttypes.models import ContentType
 from django.test import TestCase
 from django.urls import reverse
+import json
 
 from shopapp.utils import add_two_numbers
-from shopapp.models import Product
+from shopapp.models import Product, Order
 
 
 class AddTwoNumbersTestCase(TestCase):
@@ -66,8 +68,8 @@ class ProductsListViewTestVase(TestCase):
     ]
 
     def test_products(self):
-        response = self.client.get(reverse("shopapp: products_list"))
-        self.assertQuerysetEqual(
+        response = self.client.get(reverse("shopapp:products_list"))
+        self.assertQuerySetEqual(
             qs = Product.objects.filter(archived=False).all(),
             values = (p.pk for p in response.context["products"]),
             transform = lambda p: p.pk,
@@ -124,3 +126,102 @@ class ProductsExportViewTestCase(TestCase):
             products_data["products"],
             expected_data,
         )
+
+
+class OrderDetailViewTestCase(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.user = User.objects.create_user(username="testuser", password="password")
+        content_type = ContentType.objects.get_for_model(Order)
+        permission = Permission.objects.get(
+            codename="view_order",
+            content_type=content_type,
+        )
+        cls.user.user_permissions.add(permission)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.user.delete()
+        super().tearDownClass()
+
+    def setUp(self):
+        self.client.force_login(self.user)
+        self.order = Order.objects.create(
+            delivery_address="Test Address 123",
+            promocode="TEST123",
+            user=self.user,
+        )
+
+    def tearDown(self):
+        self.order.delete()
+
+    def test_order_details(self):
+        response = self.client.get(
+            reverse("shopapp:order_details", kwargs={"pk": self.order.pk})
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Test Address 123")
+        self.assertContains(response, "TEST123")
+        self.assertEqual(response.context["order"].pk, self.order.pk)
+
+
+class OrdersExportTestCase(TestCase):
+    fixtures = [
+        'shopapp/fixtures/users-fixture.json',
+        'shopapp/fixtures/products-fixture.json',
+        'shopapp/fixtures/orders-fixture.json',
+    ]
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.user = User.objects.create_user(
+            username="staffuser",
+            password="password",
+            is_staff=True,
+        )
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.user.delete()
+        super().tearDownClass()
+
+    def setUp(self):
+        self.client.force_login(self.user)
+
+
+    def test_orders_export(self):
+        response = self.client.get(reverse("shopapp:orders_export"))
+        self.assertEqual(response.status_code, 200)
+
+        data = response.json()
+        self.assertIn("orders", data)
+        self.assertIsInstance(data["orders"], list)
+
+        orders_count = Order.objects.count()
+        self.assertEqual(len(data["orders"]), orders_count)
+
+        if len(data["orders"]) > 0:
+            order = data["orders"][0]
+            expected_keys = {"pk", "delivery_address", "promocode", "user", "products"}
+            self.assertEqual(set(order.keys()), expected_keys)
+
+            self.assertIsInstance(order["pk"], int)
+            self.assertIsInstance(order["delivery_address"], str)
+            self.assertIsInstance(order["promocode"], str)
+            self.assertIsInstance(order["user"], int)
+            self.assertIsInstance(order["products"], list)
+
+    def test_orders_export_no_staff_access(self):
+        regular_user = User.objects.create_user(
+            username="regularuser",
+            password="password",
+            is_staff=False,
+        )
+        self.client.force_login(regular_user)
+
+        response = self.client.get(reverse("shopapp:orders_export"))
+        self.assertEqual(response.status_code, 403)
+
+        regular_user.delete()
