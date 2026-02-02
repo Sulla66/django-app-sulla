@@ -1,0 +1,46 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  About me
+{% endblock %}
+
+{% block body %}
+  <h1>User info</h1>
+  {% if user.is_authenticated %}
+    <h2>Detail</h2>
+    <p>Username: {{ user.username }}</p>
+    <p>First name: {{ user.first_name }}</p>
+    <p>Last name: {{ user.last_name }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Bio: {{ user.profile.bio }}</p>
+
+    {# ДОБАВЛЯЕМ ОТОБРАЖЕНИЕ АВАТАРА #}
+    <h3>Аватар:</h3>
+    {% if user.profile.avatar %}
+      <img src="{{ user.profile.avatar.url }}"
+           alt="Аватар {{ user.username }}"
+           style="max-width: 300px; max-height: 300px;">
+      <p><small>Файл: {{ user.profile.avatar.name }}</small></p>
+    {% else %}
+      <p>Аватар не установлен</p>
+    {% endif %}
+
+    {# ССЫЛКА НА ОБНОВЛЕНИЕ ПРОФИЛЯ #}
+    <div style="margin-top: 20px;">
+      <a href="{% url 'myauth:update-profile' %}"
+         style="background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none;">
+        Изменить профиль
+      </a>
+    </div>
+
+    {# ССЫЛКА НА СПИСОК ПОЛЬЗОВАТЕЛЕЙ #}
+    <div style="margin-top: 10px;">
+      <a href="{% url 'myauth:user-list' %}">
+        Посмотреть всех пользователей
+      </a>
+    </div>
+
+  {% else %}
+    <h2>User is anonymous</h2>
+  {% endif %}
+{% endblock %}
