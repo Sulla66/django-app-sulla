@@ -10,6 +10,7 @@ from .views import (
     ProductUpdateView,
     ProductDeleteView,
     ProductsDataExportView,
+    OrdersExportView,
 )
 
 app_name = "shopapp"
@@ -24,4 +25,5 @@ urlpatterns = [
     path("products/<int:pk>/archive/", ProductDeleteView.as_view(), name="product_delete"),
     path("orders/", OrdersListView.as_view(), name="orders_list"),
     path("orders/<int:pk>/", OrderDetailView.as_view(), name="order_details"),
+    path("orders/export/", OrdersExportView.as_view(), name="orders_export"),
 ]

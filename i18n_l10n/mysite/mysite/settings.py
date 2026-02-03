@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 
 from pathlib import Path
 
+#from django.conf.global_settings import MEDIA_URL
 from django.urls import reverse_lazy
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -122,10 +123,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'uploads'
-# DEFAULT_FILE_STORAGE =
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'upload'
+#DEFAULT_FILE_STORAGE =
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field

@@ -1,0 +1,57 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  Изменение профиля
+{% endblock %}
+
+{% block body %}
+  <h1>Изменение профиля пользователя: {{ profile_user.username }}</h1>
+
+  <form method="post" enctype="multipart/form-data" style="max-width: 500px;">
+    {% csrf_token %}
+
+    <h3>Текущий аватар:</h3>
+    {% if profile.avatar %}
+      <img src="{{ profile.avatar.url }}"
+           alt="Текущий аватар"
+           style="max-width: 200px; max-height: 200px; margin-bottom: 15px;">
+      <p><small>Текущий файл: {{ profile.avatar.name }}</small></p>
+    {% else %}
+      <p><em>Аватар не установлен</em></p>
+    {% endif %}
+
+    <div style="margin-bottom: 15px;">
+      <label for="{{ form.bio.id_for_label }}"><strong>О себе:</strong></label><br>
+      {{ form.bio }}
+      {% if form.bio.errors %}
+        <div style="color: red;">{{ form.bio.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label for="{{ form.avatar.id_for_label }}"><strong>Новый аватар:</strong></label><br>
+      {{ form.avatar }}
+      {% if form.avatar.errors %}
+        <div style="color: red;">{{ form.avatar.errors }}</div>
+      {% endif %}
+      <p><small>Оставьте пустым, чтобы не изменять текущий аватар</small></p>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <button type="submit"
+              style="background-color: #4CAF50; color: white; padding: 10px 20px; border: none; cursor: pointer;">
+        Сохранить изменения
+      </button>
+      <a href="{% url 'myauth:user-detail' pk=profile_user.pk %}"
+         style="margin-left: 10px; padding: 10px 20px; border: 1px solid #ccc; text-decoration: none;">
+        Отмена
+      </a>
+    </div>
+  </form>
+
+  <div style="margin-top: 20px;">
+    <a href="{% url 'myauth:user-detail' pk=profile_user.pk %}">
+      ← Назад к профилю пользователя
+    </a>
+  </div>
+{% endblock %}
