@@ -11,14 +11,26 @@ from django.http import HttpResponseForbidden
 from django.contrib.auth.models import User
 from django.views.generic import ListView, DetailView
 from .forms import ProfileUpdateForm
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _, ngettext
 
 from .models import Profile
 
 class HelloView(View):
+    welcome_message = _("welcome hello word")
+
     def get(self, request: HttpRequest) -> HttpResponse:
-        welcome_message = _("Hello World!")
-        return HttpResponse(f"<h1>{welcome_message}</h1>")
+        items_str = request.GET.get("items") or 0
+        items = int(items_str)
+        products_line = ngettext(
+            "one product",
+            "{count} products",
+            items,
+        )
+        products_line = products_line.format(count=items)
+        return HttpResponse(
+            f"<h1>{self.welcome_message}</h1>"
+            f"\n<h2>{products_line}</h>"
+        )
 
 
 class AboutMeView(TemplateView):
