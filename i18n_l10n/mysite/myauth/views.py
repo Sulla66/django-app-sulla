@@ -11,8 +11,14 @@ from django.http import HttpResponseForbidden
 from django.contrib.auth.models import User
 from django.views.generic import ListView, DetailView
 from .forms import ProfileUpdateForm
+from django.utils.translation import gettext as _
 
 from .models import Profile
+
+class HelloView(View):
+    def get(self, request: HttpRequest) -> HttpResponse:
+        welcome_message = _("Hello World!")
+        return HttpResponse(f"<h1>{welcome_message}</h1>")
 
 
 class AboutMeView(TemplateView):
