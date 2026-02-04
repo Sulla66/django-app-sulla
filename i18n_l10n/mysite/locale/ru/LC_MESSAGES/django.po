@@ -1,3 +1,4 @@
+# Сохраните исправленный файл
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
@@ -8,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-04 12:04+0500\n"
+"POT-Creation-Date: 2026-02-04 16:43+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,7 +21,6 @@ msgstr ""
 
 #: .\myauth\views.py:19
 #, fuzzy
-#| msgid "Hello World!"
 msgid "welcome hello word"
 msgstr "Привет мир!"
 
@@ -31,6 +31,74 @@ msgid_plural "{count} products"
 msgstr[0] "{count} товар"
 msgstr[1] "{count} товара"
 msgstr[2] "{count} товаров"
+
+#: .\shopapp\templates\shopapp\products-list.html:6
+msgid "Products list"
+msgstr "Список товаров"
+
+#: .\shopapp\templates\shopapp\products-list.html:10
+msgid "Products"
+msgstr "Товары"
+
+#: .\shopapp\templates\shopapp\products-list.html:13
+#, python-format
+msgid ""
+"\n"
+"               There is only one product.\n"
+"               "
+msgid_plural ""
+"\n"
+"               There are %(products_count)s products.\n"
+"               "
+msgstr[0] ""
+"\n"
+"               Доступен %(products_count)s товар.\n"
+"               "
+msgstr[1] ""
+"\n"
+"               Доступно %(products_count)s товара.\n"
+"               "
+msgstr[2] ""
+"\n"
+"               Доступно %(products_count)s товаров.\n"
+"               "
+
+#: .\shopapp\templates\shopapp\products-list.html:23
+msgctxt "product name"
+msgid "Name"
+msgstr "Название"
+
+#: .\shopapp\templates\shopapp\products-list.html:24
+msgid "Price"
+msgstr "Цена"
+
+#: .\shopapp\templates\shopapp\products-list.html:25
+#, fuzzy
+msgid "nd discount"
+msgstr "нет скидки"
+
+#: .\shopapp\templates\shopapp\products-list.html:26
+msgid "Discount"
+msgstr "Скидка"
+
+#: .\shopapp\templates\shopapp\products-list.html:39
+msgid "Create a new product"
+msgstr "Создать новый товар"
+
+#: .\shopapp\templates\shopapp\products-list.html:43
+#, python-format
+msgid ""
+"\n"
+"      <h3>No products yet</h3>\n"
+"      <a href=\"%(create_product_url)s\"\n"
+"      >Create a new one</a>\n"
+"    "
+msgstr ""
+"\n"
+"      <h3>Пока нет товаров</h3>\n"
+"      <a href=\"%(create_product_url)s\"\n"
+"      >Создать новый</a>\n"
+"    "
 
 #~ msgid "Russian"
 #~ msgstr "Русский"
