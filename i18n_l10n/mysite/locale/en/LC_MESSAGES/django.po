@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-04 16:43+0500\n"
+"POT-Creation-Date: 2026-02-04 18:36+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,6 +30,92 @@ msgid "one product"
 msgid_plural "{count} products"
 msgstr[0] "One product"
 msgstr[1] "{count} products."
+
+#: .\shopapp\models.py:16
+#, fuzzy
+#| msgid "Products"
+msgid "product"
+msgstr "Products"
+
+#: .\shopapp\models.py:17
+#, fuzzy
+#| msgid "Products"
+msgid "products"
+msgstr "Products"
+
+#: .\shopapp\models.py:45
+msgid "order"
+msgstr ""
+
+#: .\shopapp\models.py:46
+msgid "orders"
+msgstr ""
+
+#: .\shopapp\templates\shopapp\products-details.html:5
+#: .\shopapp\templates\shopapp\products-details.html:9
+#, fuzzy
+#| msgid "Products"
+msgid "Product"
+msgstr "Products"
+
+#: .\shopapp\templates\shopapp\products-details.html:11
+msgid "Description"
+msgstr ""
+
+#: .\shopapp\templates\shopapp\products-details.html:12
+#: .\shopapp\templates\shopapp\products-list.html:24
+msgid "Price"
+msgstr "Price"
+
+#: .\shopapp\templates\shopapp\products-details.html:13
+#: .\shopapp\templates\shopapp\products-list.html:26
+msgid "Discount"
+msgstr "Discount"
+
+#: .\shopapp\templates\shopapp\products-details.html:14
+msgid "Archived"
+msgstr ""
+
+#: .\shopapp\templates\shopapp\products-details.html:20
+msgid "Images"
+msgstr ""
+
+#: .\shopapp\templates\shopapp\products-details.html:28
+msgid "No images uploaded yet"
+msgstr ""
+
+#: .\shopapp\templates\shopapp\products-details.html:33
+#, python-format
+msgid ""
+"\n"
+"    There is %(image_count)s image available.\n"
+"  "
+msgid_plural ""
+"\n"
+"    There are %(image_count)s images available.\n"
+"  "
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\shopapp\templates\shopapp\products-details.html:40
+#, fuzzy
+#| msgid "one product"
+#| msgid_plural "{count} products"
+msgid "Update product"
+msgstr "One product"
+
+#: .\shopapp\templates\shopapp\products-details.html:43
+#, fuzzy
+#| msgid "one product"
+#| msgid_plural "{count} products"
+msgid "Archive product"
+msgstr "One product"
+
+#: .\shopapp\templates\shopapp\products-details.html:46
+#, fuzzy
+#| msgid "Products list"
+msgid "Back to products list"
+msgstr "Products list"
 
 #: .\shopapp\templates\shopapp\products-list.html:6
 msgid "Products list"
@@ -57,19 +143,11 @@ msgctxt "product name"
 msgid "Name"
 msgstr "Name"
 
-#: .\shopapp\templates\shopapp\products-list.html:24
-msgid "Price"
-msgstr "Price"
-
 #: .\shopapp\templates\shopapp\products-list.html:25
 #, fuzzy
 #| msgid "no discount"
 msgid "nd discount"
 msgstr "no discount"
-
-#: .\shopapp\templates\shopapp\products-list.html:26
-msgid "Discount"
-msgstr "Discount"
 
 #: .\shopapp\templates\shopapp\products-list.html:39
 #, fuzzy
