@@ -1,0 +1,41 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  Список пользователей
+{% endblock %}
+
+{% block body %}
+  <h1>Список пользователей</h1>
+
+  {% if users %}
+    <ul>
+      {% for user_obj in users %}
+        <li style="margin-bottom: 15px; padding: 10px; border: 1px solid #ccc;">
+          <h3>
+            <a href="{% url 'myauth:user-detail' pk=user_obj.pk %}">
+              {{ user_obj.username }}
+            </a>
+          </h3>
+          <p>Имя: {{ user_obj.first_name|default:"Не указано" }}</p>
+          <p>Фамилия: {{ user_obj.last_name|default:"Не указано" }}</p>
+          <p>Email: {{ user_obj.email|default:"Не указан" }}</p>
+
+          {# ПРЕВЬЮ АВАТАРА #}
+          {% if user_obj.profile.avatar %}
+            <img src="{{ user_obj.profile.avatar.url }}"
+                 alt="Аватар {{ user_obj.username }}"
+                 style="max-width: 100px; max-height: 100px;">
+          {% else %}
+            <p><em>Без аватара</em></p>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Пользователей не найдено</p>
+  {% endif %}
+
+  <div style="margin-top: 20px;">
+    <a href="{% url 'myauth:about-me' %}">Назад в профиль</a>
+  </div>
+{% endblock %}
