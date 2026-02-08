@@ -1,0 +1,44 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  Профиль {{ profile_user.username }}
+{% endblock %}
+
+{% block body %}
+  <h1>Профиль пользователя: {{ profile_user.username }}</h1>
+
+  <div style="border: 1px solid #ddd; padding: 20px; margin: 20px 0;">
+    <h2>Основная информация</h2>
+    <p><strong>Имя пользователя:</strong> {{ profile_user.username }}</p>
+    <p><strong>Имя:</strong> {{ profile_user.first_name|default:"Не указано" }}</p>
+    <p><strong>Фамилия:</strong> {{ profile_user.last_name|default:"Не указано" }}</p>
+    <p><strong>Email:</strong> {{ profile_user.email|default:"Не указан" }}</p>
+    <p><strong>Дата регистрации:</strong> {{ profile_user.date_joined|date:"d.m.Y H:i" }}</p>
+
+    <h3>О себе:</h3>
+    <p>{{ profile.bio|default:"Не указано" }}</p>
+
+    <h3>Аватар:</h3>
+    {% if profile.avatar %}
+      <img src="{{ profile.avatar.url }}"
+           alt="Аватар {{ profile_user.username }}"
+           style="max-width: 400px; max-height: 400px; border: 1px solid #ccc;">
+    {% else %}
+      <p><em>Аватар не установлен</em></p>
+    {% endif %}
+  </div>
+
+  {# ПРОВЕРКА ПРАВ НА ИЗМЕНЕНИЕ: только владелец или staff #}
+  {% if user.is_staff or user == profile_user %}
+    <div style="margin-top: 20px;">
+      <a href="{% url 'myauth:update-profile-user' user_id=profile_user.pk %}"
+         style="background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none;">
+        Изменить профиль этого пользователя
+      </a>
+    </div>
+  {% endif %}
+
+  <div style="margin-top: 20px;">
+    <a href="{% url 'myauth:user-list' %}">← Назад к списку пользователей</a>
+  </div>
+{% endblock %}
