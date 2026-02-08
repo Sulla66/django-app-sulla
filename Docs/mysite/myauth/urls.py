@@ -11,6 +11,10 @@ from .views import (
     AboutMeView,
     RegisterView,
     FooBarView,
+    UserListView,
+    UserDetailView,
+    update_profile_view,
+    HelloView,
 )
 
 app_name = "myauth"
@@ -25,10 +29,16 @@ urlpatterns = [
         ),
         name="login",
     ),
+    path("hello/", HelloView.as_view(), name="hello"),
     # path("logout/", logout_view, name="logout"),
     path("logout/", MyLogoutView.as_view(), name="logout"),
     path("about-me/", AboutMeView.as_view(), name="about-me"),
     path("register/", RegisterView.as_view(), name="register"),
+    path("users/", UserListView.as_view(), name="user-list"),
+    path("users/<int:pk>/", UserDetailView.as_view(), name="user-detail"),
+    path("profile/update/", update_profile_view, name="update-profile"),
+    path("profile/update/<int:user_id>/", update_profile_view,
+         name="update-profile-user"),
 
     path("cookie/get/", get_cookie_view, name="cookie-get"),
     path("cookie/set/", set_cookie_view, name="cookie-set"),
