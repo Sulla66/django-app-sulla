@@ -1,4 +1,5 @@
 from django.urls import path, include
+
 from rest_framework.routers import DefaultRouter
 
 from .views import (
@@ -11,13 +12,16 @@ from .views import (
     ProductUpdateView,
     ProductDeleteView,
     ProductsDataExportView,
+    OrdersExportView,
     ProductViewSet,
+    OrderViewSet,
 )
 
 app_name = "shopapp"
 
 routers = DefaultRouter()
 routers.register("products", ProductViewSet)
+routers.register("orders", OrderViewSet)
 
 urlpatterns = [
     path("", ShopIndexView.as_view(), name="index"),
@@ -30,4 +34,5 @@ urlpatterns = [
     path("products/<int:pk>/archive/", ProductDeleteView.as_view(), name="product_delete"),
     path("orders/", OrdersListView.as_view(), name="orders_list"),
     path("orders/<int:pk>/", OrderDetailView.as_view(), name="order_details"),
+    path("orders/export/", OrdersExportView.as_view(), name="orders_export"),
 ]
