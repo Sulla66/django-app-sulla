@@ -31,3 +31,7 @@
 2026-02-10 14:57:52,950 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\urls.py changed, reloading.
 2026-02-10 14:57:53,987 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
 2026-02-10 14:58:35,992 [WARNING] django.request: Not Found: /
+2026-02-10 20:26:20,604 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 20:31:13,064 [WARNING] django.request: Not Found: /media/products/product_2/preview/desktop-1.jpg
+2026-02-10 20:31:13,072 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-1.jpg
+2026-02-10 20:31:13,083 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-2.jpg
