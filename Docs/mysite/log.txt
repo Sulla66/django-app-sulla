@@ -20,3 +20,14 @@
 2026-02-10 12:59:24,797 [INFO] shopapp.views: Rendering shop index
 2026-02-10 12:59:25,333 [INFO] shopapp.views: Rendering shop index
 2026-02-10 12:59:25,933 [INFO] shopapp.views: Rendering shop index
+2026-02-10 14:47:23,822 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-10 14:47:24,976 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:47:52,021 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-10 14:47:53,593 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:49:04,265 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-10 14:49:05,841 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:52:24,514 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-10 14:52:25,990 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:57:52,950 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\urls.py changed, reloading.
+2026-02-10 14:57:53,987 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:58:35,992 [WARNING] django.request: Not Found: /
