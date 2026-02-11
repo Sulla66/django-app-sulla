@@ -48,3 +48,59 @@
 2026-02-11 06:13:39,942 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
 2026-02-11 06:26:33,670 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
 2026-02-11 06:40:51,268 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 11:55:26,034 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 11:55:42,509 [WARNING] django.request: Not Found: /
+2026-02-11 12:00:14,080 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:00:15,783 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:04:14,026 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:04:15,617 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:05:15,769 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:05:17,172 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:05:26,365 [ERROR] django.request: Internal Server Error: /shop/products/export/
+Traceback (most recent call last):
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py", line 188, in get
+    name = elem["naem"]
+           ~~~~^^^^^^^^
+KeyError: 'naem'
+2026-02-11 12:22:33,014 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 12:22:34,716 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:22:56,210 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 12:23:00,095 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:25:46,210 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:28:17,598 [ERROR] django.request: Internal Server Error: /shop/products/export/
+Traceback (most recent call last):
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\sentry_sdk\integrations\django\views.py", line 87, in sentry_wrapped_callback
+    return callback(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py", line 188, in get
+    name = elem["naem"]
+           ~~~~^^^^^^^^
+KeyError: 'naem'
+2026-02-11 12:30:08,973 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:30:09,028 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:30:12,522 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:30:12,522 [INFO] django.utils.autoreload: Watching for file changes with StatReloader

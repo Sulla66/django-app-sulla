@@ -15,6 +15,12 @@ from pathlib import Path
 from django.conf.global_settings import LOCALE_PATHS, INTERNAL_IPS
 #from django.conf.global_settings import MEDIA_URL
 from django.urls import reverse_lazy
+import sentry_sdk
+
+sentry_sdk.init(
+    dsn="https://99f393964645df43a19932bf950d6f3d@o4565017467273216.ingest.sentry.io/4505023843794944",
+    traces_sample_rate=1.0
+)
 
 from django.utils.translation import gettext_lazy as _
 
