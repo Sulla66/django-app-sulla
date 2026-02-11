@@ -15,12 +15,12 @@ from pathlib import Path
 from django.conf.global_settings import LOCALE_PATHS, INTERNAL_IPS
 #from django.conf.global_settings import MEDIA_URL
 from django.urls import reverse_lazy
-import sentry_sdk
+#import sentry_sdk
 
-sentry_sdk.init(
-    dsn="https://99f393964645df43a19932bf950d6f3d@o4565017467273216.ingest.sentry.io/4505023843794944",
-    traces_sample_rate=1.0
-)
+# sentry_sdk.init(
+#     dsn="https://99f393964645df43a19932bf950d6f3d@o4565017467273216.ingest.sentry.io/4505023843794944",
+#     traces_sample_rate=1.0
+# )
 
 from django.utils.translation import gettext_lazy as _
 
@@ -42,8 +42,10 @@ ALLOWED_HOSTS = [
         "127.0.0.1",
         "localhost",
 ]
+
 INTERNAL_IPS = [
-    "127.0.0.1",
+    '127.0.0.1',
+    'localhost',
 ]
 
 if DEBUG:
@@ -76,6 +78,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -85,7 +88,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.contrib.admindocs.middleware.XViewMiddleware',
-    'debug_toolbar.middleware.DebugToolbarMiddleware',
+
 ]
 
 ROOT_URLCONF = 'mysite.urls'
@@ -193,6 +196,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_REDIRECT_URL = reverse_lazy("myauth:about-me")
 LOGIN_URL = reverse_lazy("myauth:login")
 
+
+
+# Автоматическое определение IP для Docker
+import socket
+try:
+    hostname, _, ips = socket.gethostbyname_ex(socket.gethostname())
+    INTERNAL_IPS += ['.'.join(ip.split('.')[:-1] + ['1']) for ip in ips]
+except:
+    pass
+
 LOGFILE_NAME = BASE_DIR / "log.txt"
 #LOGFILE_SIZE = 400
 LOGFILE_SIZE = 1 * 1024 * 1024
@@ -205,11 +218,15 @@ LOGGING = {
         "verbose": {
             "format": "%(asctime)s [%(levelname)s] %(name)s: %(message)s",
         },
+        "simple": {
+            "format": "{levelname} {message}",
+            "style": "{",
+        },
     },
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
-            "formatter": "verbose",
+            "formatter": "simple",
         },
         "logfile": {
             "class": "logging.handlers.RotatingFileHandler",
@@ -219,11 +236,21 @@ LOGGING = {
             "formatter": "verbose",
         },
     },
-    "root": {
-        "handlers": [
-            "console",
-            "logfile",
-        ],
-        "level": "INFO",
+    "loggers": {
+        "django": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": True,
+        },
+        "shopapp": {
+            "handlers": ["console", "logfile"],
+            "level": "DEBUG",
+            "propagate": True,
+        },
+        "myauth": {
+            "handlers": ["console", "logfile"],
+            "level": "DEBUG",
+            "propagate": True,
+        },
     },
 }

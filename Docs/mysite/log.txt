@@ -104,3 +104,27 @@ KeyError: 'naem'
 2026-02-11 12:30:09,028 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
 2026-02-11 12:30:12,522 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
 2026-02-11 12:30:12,522 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:30:21,774 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:30:21,814 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:30:24,393 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:30:24,922 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:32:37,705 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:32:38,018 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:32:40,262 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:32:40,368 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:33:35,778 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:33:35,794 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:33:38,402 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:33:38,421 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:34:36,935 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:34:36,963 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:34:39,498 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:34:39,502 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:40:35,150 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:40:35,169 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:40:37,720 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:40:37,722 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:45:39,239 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:45:39,456 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 11:09:36,086 [DEBUG] shopapp.views: Products for shop index: [('Laptop', 1999), ('Desktop', 2999), ('Smartphone', 999)]
+2026-02-11 11:09:36,088 [INFO] shopapp.views: Rendering shop index

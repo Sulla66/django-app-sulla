@@ -33,21 +33,20 @@ urlpatterns = [
 ]
 
 urlpatterns += i18n_patterns(
-        path('admin/', admin.site.urls),
         path('myauth/', include('myauth.urls')),
-        path('shopapp/', include('shopapp.urls')),
-        path('api/', include('myapiapp.urls')),
-
+        path('shop/', include('shopapp.urls')),
     )
+
+if settings.DEBUG:
+    import debug_toolbar
+    urlpatterns = [
+        path('__debug__/', include(debug_toolbar.urls)),
+    ] + urlpatterns
 
 if settings.DEBUG:
     urlpatterns.extend(
         static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     )
-
     urlpatterns.extend(
         static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-    )
-    urlpatterns.append(
-    path("__debug__/", include("debug_toolbar.urls")),
     )
