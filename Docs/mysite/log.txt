@@ -35,3 +35,16 @@
 2026-02-10 20:31:13,064 [WARNING] django.request: Not Found: /media/products/product_2/preview/desktop-1.jpg
 2026-02-10 20:31:13,072 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-1.jpg
 2026-02-10 20:31:13,083 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-2.jpg
+2026-02-11 05:10:10,527 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 05:10:26,402 [WARNING] django.request: Not Found: /favicon.ico
+2026-02-11 05:10:50,344 [WARNING] django.request: Not Found: /media/products/product_2/preview/desktop-1.jpg
+2026-02-11 05:10:50,357 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-1.jpg
+2026-02-11 05:10:50,384 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-2.jpg
+2026-02-11 05:10:55,486 [WARNING] django.request: Not Found: /
+2026-02-11 05:11:21,759 [WARNING] django.request: Not Found: /favicon.ico
+2026-02-11 05:44:33,841 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:07:14,129 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:09:46,272 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:13:39,942 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:26:33,670 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:40:51,268 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
