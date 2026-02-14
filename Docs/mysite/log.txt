@@ -1,0 +1,130 @@
+2026-02-10 12:27:17,321 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 12:27:29,338 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 12:27:37,147 [WARNING] django.request: Not Found: /
+2026-02-10 12:27:47,945 [INFO] shopapp.views: Rendering shop index
+
+
+122026-02-10 12:36:33,619 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 12:37:49,822 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:37:50,516 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:37:51,124 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:55:28,138 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-10 12:55:29,139 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 12:56:35,800 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:56:36,178 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:56:36,633 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:58:26,473 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 12:58:54,038 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:58:56,059 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:58:56,844 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:59:24,797 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:59:25,333 [INFO] shopapp.views: Rendering shop index
+2026-02-10 12:59:25,933 [INFO] shopapp.views: Rendering shop index
+2026-02-10 14:47:23,822 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-10 14:47:24,976 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:47:52,021 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-10 14:47:53,593 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:49:04,265 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-10 14:49:05,841 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:52:24,514 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-10 14:52:25,990 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:57:52,950 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\urls.py changed, reloading.
+2026-02-10 14:57:53,987 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 14:58:35,992 [WARNING] django.request: Not Found: /
+2026-02-10 20:26:20,604 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-10 20:31:13,064 [WARNING] django.request: Not Found: /media/products/product_2/preview/desktop-1.jpg
+2026-02-10 20:31:13,072 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-1.jpg
+2026-02-10 20:31:13,083 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-2.jpg
+2026-02-11 05:10:10,527 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 05:10:26,402 [WARNING] django.request: Not Found: /favicon.ico
+2026-02-11 05:10:50,344 [WARNING] django.request: Not Found: /media/products/product_2/preview/desktop-1.jpg
+2026-02-11 05:10:50,357 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-1.jpg
+2026-02-11 05:10:50,384 [WARNING] django.request: Not Found: /media/products/product_2/images/desktop-2.jpg
+2026-02-11 05:10:55,486 [WARNING] django.request: Not Found: /
+2026-02-11 05:11:21,759 [WARNING] django.request: Not Found: /favicon.ico
+2026-02-11 05:44:33,841 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:07:14,129 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:09:46,272 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:13:39,942 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:26:33,670 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 06:40:51,268 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 11:55:26,034 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 11:55:42,509 [WARNING] django.request: Not Found: /
+2026-02-11 12:00:14,080 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:00:15,783 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:04:14,026 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:04:15,617 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:05:15,769 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:05:17,172 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:05:26,365 [ERROR] django.request: Internal Server Error: /shop/products/export/
+Traceback (most recent call last):
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py", line 188, in get
+    name = elem["naem"]
+           ~~~~^^^^^^^^
+KeyError: 'naem'
+2026-02-11 12:22:33,014 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 12:22:34,716 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:22:56,210 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 12:23:00,095 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:25:46,210 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:28:17,598 [ERROR] django.request: Internal Server Error: /shop/products/export/
+Traceback (most recent call last):
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\sentry_sdk\integrations\django\views.py", line 87, in sentry_wrapped_callback
+    return callback(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\.venv\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py", line 188, in get
+    name = elem["naem"]
+           ~~~~^^^^^^^^
+KeyError: 'naem'
+2026-02-11 12:30:08,973 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:30:09,028 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\shopapp\views.py changed, reloading.
+2026-02-11 12:30:12,522 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 12:30:12,522 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:30:21,774 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:30:21,814 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:30:24,393 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:30:24,922 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:32:37,705 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:32:38,018 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:32:40,262 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:32:40,368 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:33:35,778 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:33:35,794 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:33:38,402 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:33:38,421 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:34:36,935 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:34:36,963 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:34:39,498 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:34:39,502 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:40:35,150 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:40:35,169 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:40:37,720 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:40:37,722 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-02-11 13:45:39,239 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 13:45:39,456 [INFO] django.utils.autoreload: C:\Users\Sulla\python_django_17\Docs\mysite\mysite\settings.py changed, reloading.
+2026-02-11 11:09:36,086 [DEBUG] shopapp.views: Products for shop index: [('Laptop', 1999), ('Desktop', 2999), ('Smartphone', 999)]
+2026-02-11 11:09:36,088 [INFO] shopapp.views: Rendering shop index
