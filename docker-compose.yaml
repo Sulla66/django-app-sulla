@@ -2,11 +2,11 @@ services:
   app:
     build:
       dockerfile: ./Dockerfile
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8080"
+    command: sh -c "cd /app/import_export/mysite && python manage.py migrate && python manage.py runserver 0.0.0.0:8080"
     ports:
       - "8000:8080"
     volumes:
-      - ./Docs/mysite:/app
+      - ./import_export/mysite:/app/import_export/mysite
     environment:
       - PYTHONUNBUFFERED=1
     logging:
