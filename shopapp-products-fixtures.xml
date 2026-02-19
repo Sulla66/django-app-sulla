@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<django-objects version="1.0">
+    <object model="shopapp.product" pk="1">
+        <field name="name" type="CharField">Laptop</field>
+        <field name="description" type="TextField">some description</field>
+        <field name="price" type="DecimalField">1999.00</field>
+        <field name="discount" type="SmallIntegerField">0</field>
+        <field name="created_at" type="DateTimeField">2022-07-24T11:20:36.181000+00:00</field>
+        <field name="archived" type="BooleanField">False</field>
+        <field name="preview" type="FileField">products/product_1/preview/desktop-1.jpg</field>
+    </object>
+    <object model="shopapp.product" pk="2">
+        <field name="name" type="CharField">Desktop (new)</field>
+        <field name="description" type="TextField">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</field>
+        <field name="price" type="DecimalField">2399.00</field>
+        <field name="discount" type="SmallIntegerField">15</field>
+        <field name="created_at" type="DateTimeField">2022-07-24T11:20:36.181000+00:00</field>
+        <field name="archived" type="BooleanField">True</field>
+        <field name="preview" type="FileField">products/product_2/preview/desktop-1.jpg</field>
+    </object>
+</django-objects>

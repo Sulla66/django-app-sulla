@@ -1,5 +1,6 @@
 from typing import TYPE_CHECKING
 
+from django.urls import reverse
 from django.contrib.auth.models import User
 from django.db import models
 from django.db.models import Manager
@@ -26,6 +27,9 @@ class Product(models.Model):
 
     def __str__(self):
         return f"Product(pk={self.pk}, name={self.name!r})"
+
+    def get_absolute_url(self):
+        return reverse('shopapp:product_details', kwargs={'pk': self.pk})
 
     if TYPE_CHECKING:
         objects: Manager
