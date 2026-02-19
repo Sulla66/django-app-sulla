@@ -1,35 +1,38 @@
 {% extends 'shopapp/base.html' %}
+{% load cache %}
 
 {% block title %}
-  Orders list
+  Заказы пользователя {{ owner.username }}
 {% endblock %}
 
 {% block body %}
-  <h1>Orders:</h1>
-  {% if object_list %}
-    <div>
-      {% for order in object_list %}
-        <div>
-          <p><a href="{% url 'shopapp:order_details' pk=order.pk %}"
-          >Details #{{ order.pk }}</a></p>
-          <p>Order by {% firstof order.user.first_name order.user.username %}</p>
-          <p>Promocode: <code>{{ order.promocode }}</code></p>
-          <p>Delivery address: {{ order.delivery_address }}</p>
+  {# НЕ кешируется - информация о пользователе #}
+  <h1>Пользователь {% firstof owner.first_name owner.username %}</h1>
+
+  {# Кешируется только список заказов #}
+  {% cache 300 user_orders owner.pk %}
+    {% if orders %}
+      <p>выполнил следующие заказы:</p>
+      <div>
+        {% for order in orders %}
           <div>
-            Product in order:
-            <ul>
-              {% for product in order.products.all %}
-                <li>{{ product.name }} for ${{ product.price }}</li>
-              {% endfor %}
-
-            </ul>
+            <p><a href="{% url 'shopapp:order_details' pk=order.pk %}">Заказ #{{ order.pk }}</a></p>
+            <p>Промокод: <code>{{ order.promocode|default:"-" }}</code></p>
+            <p>Адрес доставки: {{ order.delivery_address|default:"-" }}</p>
+            <p>Дата создания: {{ order.created_at }}</p>
+            <div>
+              Товары в заказе:
+              <ul>
+                {% for product in order.products.all %}
+                  <li>{{ product.name }} - ${{ product.price }}</li>
+                {% endfor %}
+              </ul>
+            </div>
           </div>
-
-        </div>
-      {% endfor %}
-
-    </div>
-  {% else %}
-    <h3>No orders yet</h3>
-  {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>пока не выполнил ни одного заказа.</p>
+    {% endif %}
+  {% endcache %}
 {% endblock %}
