@@ -1,5 +1,6 @@
 from django.contrib.auth.views import LoginView
 from django.urls import path
+from django.views.generic.base import RedirectView
 
 
 from .views import (
@@ -26,6 +27,7 @@ urlpatterns = [
         name="login",
     ),
     # path("logout/", logout_view, name="logout"),
+    path('', RedirectView.as_view(url='about-me/', permanent=False), name='root'),
     path("logout/", MyLogoutView.as_view(), name="logout"),
     path("about-me/", AboutMeView.as_view(), name="about-me"),
     path("register/", RegisterView.as_view(), name="register"),
