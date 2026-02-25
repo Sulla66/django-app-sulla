@@ -4,7 +4,13 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-COPY requirements.txt requirements.txt
+RUN pip install poetry==1.8.2
+
+COPY pyproject.toml poetry.lock* ./
+
+RUN poetry config virtualenvs.create false \
+    && poetry export -f requirements.txt -o requirements.txt --without-hashes
+
 
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt

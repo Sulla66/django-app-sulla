@@ -1,0 +1,42 @@
+[tool.poetry]
+name = "python-django-deploy"
+version = "1.0.0"
+description = "Django проект для деплоя"
+authors = ["Sulla <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "mysite", from = "prod"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+django = "^5.1.5"
+pillow = "^10.0.0"
+psycopg2-binary = "^2.9.9"
+python-dotenv = "^1.0.0"
+djangorestframework = "^3.15.0"
+django-debug-toolbar = "^4.0.0"
+django-extensions = "^3.2.3"
+ipython = "^8.0.0"
+gunicorn = "^21.2.0"
+drf-spectacular = "^0.28.0"
+django-silk = "^5.0.0"
+django-crispy-forms = "^2.0"
+crispy-bootstrap5 = "^2024.10"
+django-import-export = "^4.0.0"
+tablib = "^3.5.0"
+django-filter = "^25.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-django = "^4.8.0"
+factory-boy = "^3.3.0"
+faker = "^24.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+manage = "mysite.manage:main"
+
+[tool.poetry.urls]
+"Bug Tracker" = "https://github.com/yourusername/python-django-deploy/issues"
